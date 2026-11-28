@@ -18,10 +18,13 @@ import { meRoutes } from '@infrastructure/http/routes/meRoutes';
 import { pokedexRoutes } from '@infrastructure/http/routes/pokedexRoutes';
 import { trainersRoutes } from '@infrastructure/http/routes/trainerRoutes';
 import { errorHandler } from '@infrastructure/http/middlewares/errorHandler';
+import { registerCors } from '@infrastructure/http/middlewares/corsMiddleware';
 
 const app = fastify({
   logger: true,
 });
+
+registerCors(app);
 
 // Antes de registrar qualquer rota, para todas herdarem o handler
 app.setErrorHandler(errorHandler);
