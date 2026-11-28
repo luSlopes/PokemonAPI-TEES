@@ -23,6 +23,10 @@ import { AuthController } from '@infrastructure/http/controllers/authController'
 import { MeController } from '@infrastructure/http/controllers/meController';
 import { createAuthMiddleware } from '@infrastructure/http/middlewares/authMiddleware';
 import { createRbacMiddleware } from '@infrastructure/http/middlewares/rbacMiddleware';
+import {
+  createGlobalRateLimiter,
+  createLoginRateLimiter,
+} from '@infrastructure/http/middlewares/rateLimitMiddleware';
 
 // Repositórios, gateway e serviços
 const trainerRepository = new PrismaTrainerRepository(prisma);
@@ -75,3 +79,5 @@ export const meController = new MeController(
 );
 export const authMiddleware = createAuthMiddleware(tokenService);
 export const rbacMiddleware = createRbacMiddleware(['GYM_LEADER']);
+export const globalRateLimiter = createGlobalRateLimiter();
+export const loginRateLimiter = createLoginRateLimiter();

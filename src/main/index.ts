@@ -8,6 +8,8 @@ import { prisma } from '@infrastructure/database/prisma/client';
 import {
   authController,
   authMiddleware,
+  globalRateLimiter,
+  loginRateLimiter,
   meController,
   pokedexController,
   rbacMiddleware,
@@ -26,8 +28,9 @@ const app = fastify({
 
 registerCors(app);
 
-// Antes de registrar qualquer rota, para todas herdarem o handler
+// Antes de registrar qualquer rota, para todas herdarem o handler e o rate limit global
 app.setErrorHandler(errorHandler);
+app.addHook('preHandler', globalRateLimiter);
 
 await app.register(swagger, {
   openapi: {
@@ -51,7 +54,7 @@ await app.register(pokemonRoutes, {
 });
 
 // Passa as INSTÂNCIAS (minúsculas) montadas no container
-await app.register(authRoutes(authController), {
+await app.register(authRoutes(authController, loginRateLimiter), {
   prefix: apiUrl.auth,
 });
 await app.register(meRoutes(meController, authMiddleware), {
