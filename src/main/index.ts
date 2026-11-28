@@ -21,11 +21,13 @@ import { pokedexRoutes } from '@infrastructure/http/routes/pokedexRoutes';
 import { trainersRoutes } from '@infrastructure/http/routes/trainerRoutes';
 import { errorHandler } from '@infrastructure/http/middlewares/errorHandler';
 import { registerCors } from '@infrastructure/http/middlewares/corsMiddleware';
+import { registerHelmet } from '@infrastructure/http/middlewares/helmetMiddleware';
 
 const app = fastify({
   logger: true,
 });
 
+registerHelmet(app);
 registerCors(app);
 
 // Antes de registrar qualquer rota, para todas herdarem o handler e o rate limit global
