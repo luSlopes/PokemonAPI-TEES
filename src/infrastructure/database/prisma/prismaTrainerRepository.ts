@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@generated/prisma/client';
-import type { Trainer } from '@domain/entities/trainer';
+import type { Trainer, TrainerRole } from '@domain/entities/trainer';
 import type {
   CreateTrainerData,
   ITrainerRepository,
@@ -14,8 +14,21 @@ export class PrismaTrainerRepository implements ITrainerRepository {
     return row ? toDomainTrainer(row) : null;
   }
 
+  async findByUsername(username: string): Promise<Trainer | null> {
+    const row = await this.prisma.trainer.findUnique({ where: { username } });
+    return row ? toDomainTrainer(row) : null;
+  }
+
   async create(data: CreateTrainerData): Promise<Trainer> {
     const row = await this.prisma.trainer.create({ data });
+    return toDomainTrainer(row);
+  }
+
+  async updateRole(id: string, role: TrainerRole): Promise<Trainer> {
+    const row = await this.prisma.trainer.update({
+      where: { id },
+      data: { role },
+    });
     return toDomainTrainer(row);
   }
 }

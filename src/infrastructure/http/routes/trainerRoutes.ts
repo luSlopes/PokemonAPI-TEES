@@ -1,9 +1,19 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, preHandlerHookHandler } from 'fastify';
 import type { TrainerController } from '../controllers/trainerController';
 
 export const trainersRoutes =
-  (controller: TrainerController) => async (app: FastifyInstance) => {
+  (
+    controller: TrainerController,
+    authMiddleware: preHandlerHookHandler,
+    rbacMiddleware: preHandlerHookHandler,
+  ) =>
+  async (app: FastifyInstance) => {
     app.post('/', controller.create);
     app.post('/:trainerId/captures', controller.capture);
     app.get('/:trainerId/team', controller.getTeam);
+    app.patch(
+      '/:id/role',
+      { preHandler: [authMiddleware, rbacMiddleware] },
+      controller.updateRole,
+    );
   };

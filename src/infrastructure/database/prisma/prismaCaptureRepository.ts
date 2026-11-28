@@ -14,6 +14,11 @@ export class PrismaCaptureRepository implements ICaptureRepository {
     return toDomainCapture(row);
   }
 
+  async findById(id: string): Promise<Capture | null> {
+    const row = await this.prisma.capture.findUnique({ where: { id } });
+    return row ? toDomainCapture(row) : null;
+  }
+
   async findByTrainerId(trainerId: string): Promise<Capture[]> {
     const rows = await this.prisma.capture.findMany({
       where: { trainerId },
@@ -24,5 +29,9 @@ export class PrismaCaptureRepository implements ICaptureRepository {
 
   async countByTrainerId(trainerId: string): Promise<number> {
     return this.prisma.capture.count({ where: { trainerId } });
+  }
+
+  async deleteById(id: string): Promise<void> {
+    await this.prisma.capture.delete({ where: { id } });
   }
 }

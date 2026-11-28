@@ -5,7 +5,16 @@ import { apiUrl } from './config/config';
 import { pokemonRoutes } from '@infrastructure/http/routes/pokemon.routes';
 import { pokemonSchema } from '@docs/swagger';
 import { prisma } from '@infrastructure/database/prisma/client';
-import { pokedexController, trainerController } from './container';
+import {
+  authController,
+  authMiddleware,
+  meController,
+  pokedexController,
+  rbacMiddleware,
+  trainerController,
+} from './container';
+import { authRoutes } from '@infrastructure/http/routes/authRoutes';
+import { meRoutes } from '@infrastructure/http/routes/meRoutes';
 import { pokedexRoutes } from '@infrastructure/http/routes/pokedexRoutes';
 import { trainersRoutes } from '@infrastructure/http/routes/trainerRoutes';
 import { errorHandler } from '@infrastructure/http/middlewares/errorHandler';
@@ -39,12 +48,21 @@ await app.register(pokemonRoutes, {
 });
 
 // Passa as INSTÂNCIAS (minúsculas) montadas no container
+await app.register(authRoutes(authController), {
+  prefix: apiUrl.auth,
+});
+await app.register(meRoutes(meController, authMiddleware), {
+  prefix: apiUrl.me,
+});
 await app.register(pokedexRoutes(pokedexController), {
   prefix: apiUrl.pokedex,
 });
-await app.register(trainersRoutes(trainerController), {
-  prefix: apiUrl.trainers,
-});
+await app.register(
+  trainersRoutes(trainerController, authMiddleware, rbacMiddleware),
+  {
+    prefix: apiUrl.trainers,
+  },
+);
 
 app.addHook('onClose', async () => {
   await prisma.$disconnect();

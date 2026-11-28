@@ -1,0 +1,15 @@
+# 1. Pokedex 
+curl "localhost:3000/api/v1/pokedex/search?name=greninja"
+
+# 2. Criar treinador 
+curl -X POST localhost:3000/api/v1/trainers \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Lucas"}'
+
+# 3. Capturar
+curl -X POST localhost:3000/api/v1/trainers/1c67b077-d517-49ba-ad3d-e2658f14edc3/captures \
+  -H "Content-Type: application/json" \
+  -d '{"pokemonName":"greninja"}'
+
+# 4. Ver o time
+curl localhost:3000/api/v1/trainers/1c67b077-d517-49ba-ad3d-e2658f14edc3/team

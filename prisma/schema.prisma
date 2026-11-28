@@ -16,11 +16,19 @@ model Pokemon {
   @@map("pokemons")
 }
 
+enum Role {
+  TRAINER
+  GYM_LEADER
+}
+
 model Trainer {
-  id        String    @id @default(uuid())
-  name      String
-  createdAt DateTime  @default(now())
-  captures  Capture[]
+  id           String    @id @default(uuid())
+  name         String
+  username     String    @unique
+  passwordHash String
+  role         Role      @default(TRAINER)
+  createdAt    DateTime  @default(now())
+  captures     Capture[]
 
   @@map("trainers")
 }

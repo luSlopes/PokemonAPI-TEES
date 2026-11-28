@@ -2,10 +2,13 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { CreateTrainerUseCase } from '@application/useCases/createTrainerUseCase';
 import { CapturePokemonUseCase } from '@application/useCases/capturePokemonUseCase';
 import { GetTrainerTeamUseCase } from '@application/useCases/getTrainerUseCase';
+import { UpdateTrainerRoleUseCase } from '@application/useCases/updateTrainerRoleUseCase';
 import {
   capturePokemonBodySchema,
   createTrainerBodySchema,
   trainerIdParamsSchema,
+  trainerRoleParamsSchema,
+  updateTrainerRoleBodySchema,
 } from '../schemas/trainerSchema';
 
 export class TrainerController {
@@ -13,11 +16,18 @@ export class TrainerController {
     private readonly createTrainerUseCase: CreateTrainerUseCase,
     private readonly capturePokemonUseCase: CapturePokemonUseCase,
     private readonly getTrainerTeamUseCase: GetTrainerTeamUseCase,
+    private readonly updateTrainerRoleUseCase: UpdateTrainerRoleUseCase,
   ) {}
 
   create = async (req: FastifyRequest, reply: FastifyReply) => {
-    const { name } = createTrainerBodySchema.parse(req.body);
-    const trainer = await this.createTrainerUseCase.execute({ name });
+    const { name, username, password } = createTrainerBodySchema.parse(
+      req.body,
+    );
+    const trainer = await this.createTrainerUseCase.execute({
+      name,
+      username,
+      password,
+    });
     return reply.status(201).send(trainer);
   };
 
@@ -35,5 +45,12 @@ export class TrainerController {
     const { trainerId } = trainerIdParamsSchema.parse(req.params);
     const team = await this.getTrainerTeamUseCase.execute(trainerId);
     return reply.status(200).send(team);
+  };
+
+  updateRole = async (req: FastifyRequest, reply: FastifyReply) => {
+    const { id } = trainerRoleParamsSchema.parse(req.params);
+    const { role } = updateTrainerRoleBodySchema.parse(req.body);
+    const updated = await this.updateTrainerRoleUseCase.execute({ id, role });
+    return reply.status(200).send(updated);
   };
 }
