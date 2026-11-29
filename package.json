@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "bun --hot src/main/index.ts",
     "start": "bun src/main/index.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "prisma skills sync || exit 0"
   },
