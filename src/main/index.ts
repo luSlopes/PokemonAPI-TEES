@@ -73,7 +73,7 @@ await app.register(
 );
 
 app.addHook('onClose', async () => {
-  await prisma.$disconnect();
+  await prisma?.$disconnect();
 });
 
 app

@@ -12,7 +12,7 @@ import { PokemonNotFoundError } from '@domain/errors/pokemonNotFoundError';
 const database = new InMemoryPokemonRepository();
 
 export const pokemonRoutes: FastifyPluginAsync = async (app) => {
-  app.get(
+  app.get<{ Querystring: { type?: string } }>(
     '/',
     {
       schema: {
@@ -34,7 +34,7 @@ export const pokemonRoutes: FastifyPluginAsync = async (app) => {
       const { type } = req.query;
       if (type !== undefined) {
         try {
-          return reply.status(200).send(database.findAllByType(type));
+          return reply.status(200).send(await database.findAllByType(type));
         } catch (err) {
           return reply.status(404).send({
             error:
@@ -44,7 +44,7 @@ export const pokemonRoutes: FastifyPluginAsync = async (app) => {
           });
         }
       }
-      return reply.status(200).send(database.findAllPokemons());
+      return reply.status(200).send(await database.findAllPokemons());
     },
   );
 
@@ -71,7 +71,7 @@ export const pokemonRoutes: FastifyPluginAsync = async (app) => {
     },
     async (req, reply) => {
       try {
-        const createdPokemon = database.createPokemon(req.body);
+        const createdPokemon = await database.createPokemon(req.body);
         return reply.status(201).send({ created: true, createdPokemon });
       } catch (err) {
         return reply.status(404).send({
@@ -110,7 +110,7 @@ export const pokemonRoutes: FastifyPluginAsync = async (app) => {
     },
     async (req, reply) => {
       try {
-        const deletedPokemon = database.deletePokemon(req.params.id);
+        const deletedPokemon = await database.deletePokemon(req.params.id);
         return reply.status(200).send({ deleted: true, deletedPokemon });
       } catch (err) {
         return reply.status(404).send({
@@ -151,7 +151,10 @@ export const pokemonRoutes: FastifyPluginAsync = async (app) => {
     },
     async (req, reply) => {
       try {
-        const updatedPokemon = database.updatePokemon(req.params.id, req.body);
+        const updatedPokemon = await database.updatePokemon(
+          req.params.id,
+          req.body,
+        );
         return reply.status(200).send({ updated: true, updatedPokemon });
       } catch (err) {
         return reply.status(404).send({

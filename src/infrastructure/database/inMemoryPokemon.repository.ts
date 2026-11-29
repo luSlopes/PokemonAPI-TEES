@@ -11,16 +11,16 @@ export class InMemoryPokemonRepository implements IPokemonRepository {
     { id: '7', name: 'Squirtle', type: 'Water', hp: 44 },
   ];
 
-  findPokemonById(id: string): Pokemon {
+  async findPokemonById(id: string): Promise<Pokemon> {
     const pokemon = this.InMemoryDatabase.find((pokemon) => pokemon.id === id);
 
     if (!pokemon) {
-      throw new PokemonNotFoundError('Pokémon não encontrado', 404);
+      throw new PokemonNotFoundError(id);
     }
     return pokemon;
   }
 
-  createPokemon(pokemon: Pokemon): Pokemon {
+  async createPokemon(pokemon: Pokemon): Promise<Pokemon> {
     const { id } = pokemon;
 
     if (
@@ -42,32 +42,29 @@ export class InMemoryPokemonRepository implements IPokemonRepository {
     return pokemon;
   }
 
-  findAllPokemons(): Pokemon[] {
+  async findAllPokemons(): Promise<Pokemon[]> {
     return this.InMemoryDatabase;
   }
 
-  findAllByType(type: string): Pokemon[] {
+  async findAllByType(type: string): Promise<Pokemon[]> {
     const filteredPokemons = this.InMemoryDatabase.filter(
       (pokemon) => pokemon.type === type,
     );
 
     if (filteredPokemons.length === 0) {
-      throw new PokemonNotFoundError(
-        'Nenhum pokemon deste tipo foi encontrado',
-        404,
-      );
+      throw new PokemonNotFoundError(type);
     }
 
     return filteredPokemons;
   }
 
-  deletePokemon(id: string): Pokemon {
+  async deletePokemon(id: string): Promise<Pokemon> {
     const deleted_pokemon = this.InMemoryDatabase.find(
       (pokemon) => pokemon.id === id,
     );
 
     if (!deleted_pokemon) {
-      throw new PokemonNotFoundError('Pokemon não encontado', 404);
+      throw new PokemonNotFoundError(id);
     }
 
     this.InMemoryDatabase = this.InMemoryDatabase.filter(
@@ -76,11 +73,14 @@ export class InMemoryPokemonRepository implements IPokemonRepository {
     return deleted_pokemon;
   }
 
-  updatePokemon(id: string, newData: Omit<Pokemon, 'id'>): Pokemon {
+  async updatePokemon(
+    id: string,
+    newData: Omit<Pokemon, 'id'>,
+  ): Promise<Pokemon> {
     this.InMemoryDatabase = this.InMemoryDatabase.map((pokemon) => {
       return pokemon.id === id ? (pokemon = { id, ...newData }) : pokemon;
     });
 
-    return this.findPokemonById(id);
+    return await this.findPokemonById(id);
   }
 }

@@ -1,8 +1,12 @@
 import { prisma } from '@infrastructure/database/prisma/client';
+import type { ITrainerRepository } from '@domain/repositories/ITrainerRepository';
+import type { ICaptureRepository } from '@domain/repositories/ICaptureRepository';
 
 // Infra: repositórios, gateway e segurança
 import { PrismaTrainerRepository } from '@infrastructure/database/prisma/prismaTrainerRepository';
 import { PrismaCaptureRepository } from '@infrastructure/database/prisma/prismaCaptureRepository';
+import { InMemoryTrainerRepository } from '@infrastructure/database/inMemoryTrainer.repository';
+import { InMemoryCaptureRepository } from '@infrastructure/database/inMemoryCapture.repository';
 import { PokeApiGateway } from '@infrastructure/providers/pokeApiGateway';
 import { BunPasswordHasher } from '@infrastructure/security/bunPasswordHasher';
 import { JwtTokenService } from '@infrastructure/security/jwtTokenService';
@@ -29,8 +33,22 @@ import {
 } from '@infrastructure/http/middlewares/rateLimitMiddleware';
 
 // Repositórios, gateway e serviços
-const trainerRepository = new PrismaTrainerRepository(prisma);
-const captureRepository = new PrismaCaptureRepository(prisma);
+const useInMemoryDatabase = process.env.DATABASE_PROVIDER === 'memory';
+
+let trainerRepository: ITrainerRepository;
+let captureRepository: ICaptureRepository;
+
+if (useInMemoryDatabase) {
+  trainerRepository = new InMemoryTrainerRepository();
+  captureRepository = new InMemoryCaptureRepository();
+} else {
+  if (!prisma) {
+    throw new Error('DATABASE_URL não definida');
+  }
+
+  trainerRepository = new PrismaTrainerRepository(prisma);
+  captureRepository = new PrismaCaptureRepository(prisma);
+}
 const pokeApiGateway = new PokeApiGateway();
 const passwordHasher = new BunPasswordHasher();
 const tokenService = new JwtTokenService();
