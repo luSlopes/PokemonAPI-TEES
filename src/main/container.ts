@@ -20,6 +20,7 @@ import { GetTrainerTeamUseCase } from '@application/useCases/getTrainerUseCase';
 import { UpdateTrainerRoleUseCase } from '@application/useCases/updateTrainerRoleUseCase';
 import { RegisterUseCase } from '@application/useCases/registerUseCase';
 import { LoginUseCase } from '@application/useCases/loginUseCase';
+import { ListTrainersUseCase } from '@application/useCases/listTrainersUseCase';
 
 import { PokedexController } from '@infrastructure/http/controllers/pokedexController';
 import { TrainerController } from '@infrastructure/http/controllers/trainerController';
@@ -81,6 +82,7 @@ const loginUseCase = new LoginUseCase(
   passwordHasher,
   tokenService,
 );
+const listTrainersUseCase = new ListTrainersUseCase(trainerRepository);
 
 // Controllers (instâncias que as rotas recebem)
 export const pokedexController = new PokedexController(searchPokemonUseCase);
@@ -89,6 +91,7 @@ export const trainerController = new TrainerController(
   capturePokemonUseCase,
   getTrainerTeamUseCase,
   updateTrainerRoleUseCase,
+  listTrainersUseCase,
 );
 export const authController = new AuthController(registerUseCase, loginUseCase);
 export const meController = new MeController(

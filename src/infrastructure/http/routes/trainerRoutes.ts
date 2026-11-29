@@ -8,6 +8,7 @@ export const trainersRoutes =
     rbacMiddleware: preHandlerHookHandler,
   ) =>
   async (app: FastifyInstance) => {
+    app.get('/', controller.list);
     app.post('/', controller.create);
     app.post('/:trainerId/captures', controller.capture);
     app.get('/:trainerId/team', controller.getTeam);

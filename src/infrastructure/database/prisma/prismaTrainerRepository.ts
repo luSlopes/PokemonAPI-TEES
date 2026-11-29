@@ -19,6 +19,13 @@ export class PrismaTrainerRepository implements ITrainerRepository {
     return row ? toDomainTrainer(row) : null;
   }
 
+  async findAll(): Promise<Trainer[]> {
+    const rows = await this.prisma.trainer.findMany({
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.map(toDomainTrainer);
+  }
+
   async create(data: CreateTrainerData): Promise<Trainer> {
     const row = await this.prisma.trainer.create({ data });
     return toDomainTrainer(row);

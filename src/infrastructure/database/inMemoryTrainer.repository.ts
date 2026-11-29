@@ -37,6 +37,10 @@ export class InMemoryTrainerRepository implements ITrainerRepository {
     );
   }
 
+  async findAll(): Promise<Trainer[]> {
+    return [...this.trainers];
+  }
+
   async create(data: CreateTrainerData): Promise<Trainer> {
     const trainer: Trainer = {
       id: crypto.randomUUID(),
