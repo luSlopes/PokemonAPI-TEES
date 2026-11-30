@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:curl": "bash scripts/test-curl.sh",
     "postinstall": "prisma skills sync || exit 0"
   },
   "devDependencies": {
