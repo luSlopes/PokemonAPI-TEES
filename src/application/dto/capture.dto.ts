@@ -13,4 +13,4 @@ export type CaptureOutput = {
   capturedAt: Date;
 };
 
-export type TeamOutput = Omit<CaptureOutput, 'id' | 'trainerId' | 'capturedAt'>;
+export type TeamOutput = Omit<CaptureOutput, 'trainerId' | 'capturedAt'>;

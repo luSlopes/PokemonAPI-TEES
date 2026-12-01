@@ -15,6 +15,7 @@ export class GetTrainerTeamUseCase {
 
     const captures = await this.captureRepository.findByTrainerId(trainerId);
     return captures.map((capture) => ({
+      id: capture.id,
       pokemonName: capture.pokemonName,
       types: capture.types,
       hp: capture.hp,
