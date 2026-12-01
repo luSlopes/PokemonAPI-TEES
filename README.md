@@ -152,3 +152,9 @@ prisma/                # Schema e migrations do banco
 ## Licença
 
 Ainda não há uma licença definida para este projeto.
+
+## API em produção
+
+A API está disponível em [https://pokemonapi-tees-production.up.railway.app](https://pokemonapi-tees-production.up.railway.app). A documentação interativa do Swagger está em [https://pokemonapi-tees-production.up.railway.app/api/v1/docs](https://pokemonapi-tees-production.up.railway.app/api/v1/docs).
+
+Deploy realizado na Railway.
