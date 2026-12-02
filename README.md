@@ -83,14 +83,14 @@ O modo em memória vem com dois treinadores para desenvolvimento: `ash` e `misty
 
 ## Scripts
 
-| Comando | Descrição |
-| --- | --- |
-| `bun run dev` | Inicia a API em modo de desenvolvimento com recarga automática. |
-| `bun run start` | Inicia a API. |
-| `bun run lint` | Executa o ESLint. |
-| `bun run typecheck` | Verifica os tipos TypeScript. |
-| `bun run test` | Executa os testes com Vitest. |
-| `bun run test:curl` | Testa a API em execução com `curl` e `jq`. |
+| Comando             | Descrição                                                       |
+| ------------------- | --------------------------------------------------------------- |
+| `bun run dev`       | Inicia a API em modo de desenvolvimento com recarga automática. |
+| `bun run start`     | Inicia a API.                                                   |
+| `bun run lint`      | Executa o ESLint.                                               |
+| `bun run typecheck` | Verifica os tipos TypeScript.                                   |
+| `bun run test`      | Executa os testes com Vitest.                                   |
+| `bun run test:curl` | Testa a API em execução com `curl` e `jq`.                      |
 
 ### Testes contra a API em execução
 
@@ -112,22 +112,22 @@ O script testa cadastro e login, presença do treinador na listagem, rejeição 
 
 Todas as rotas usam o prefixo `/api/v1`. Consulte o Swagger em `/api/v1/docs` para ver os formatos de requisição e resposta.
 
-| Método | Rota | Descrição | Acesso |
-| --- | --- | --- | --- |
-| `POST` | `/auth/register` | Registra um treinador e cria suas credenciais. | Público |
-| `POST` | `/auth/login` | Autentica um treinador e retorna os tokens. | Público |
-| `GET` | `/pokedex/search?name=pikachu` | Busca um Pokémon na PokéAPI. | Público |
-| `GET` | `/pokemons` | Lista o catálogo local; aceita `?type=electric`. | Público |
-| `POST` | `/pokemons` | Adiciona um Pokémon ao catálogo local. | Público |
-| `PUT` | `/pokemons/:id` | Atualiza um Pokémon do catálogo local. | Público |
-| `DELETE` | `/pokemons/:id` | Remove um Pokémon do catálogo local. | Público |
-| `GET` | `/trainers` | Lista treinadores. | Público |
-| `POST` | `/trainers` | Cadastra um treinador. | Público |
-| `POST` | `/trainers/:trainerId/captures` | Registra uma captura para um treinador. | Público |
-| `GET` | `/trainers/:trainerId/team` | Consulta a equipe de um treinador. | Público |
-| `POST` | `/me/team/catch` | Captura um Pokémon para o usuário autenticado. | Autenticado |
-| `DELETE` | `/me/team/:captureId` | Libera uma captura do usuário autenticado. | Autenticado |
-| `PATCH` | `/trainers/:id/role` | Altera a função de um treinador. | Líder de ginásio |
+| Método   | Rota                            | Descrição                                        | Acesso           |
+| -------- | ------------------------------- | ------------------------------------------------ | ---------------- |
+| `POST`   | `/auth/register`                | Registra um treinador e cria suas credenciais.   | Público          |
+| `POST`   | `/auth/login`                   | Autentica um treinador e retorna os tokens.      | Público          |
+| `GET`    | `/pokedex/search?name=pikachu`  | Busca um Pokémon na PokéAPI.                     | Público          |
+| `GET`    | `/pokemons`                     | Lista o catálogo local; aceita `?type=electric`. | Público          |
+| `POST`   | `/pokemons`                     | Adiciona um Pokémon ao catálogo local.           | Público          |
+| `PUT`    | `/pokemons/:id`                 | Atualiza um Pokémon do catálogo local.           | Público          |
+| `DELETE` | `/pokemons/:id`                 | Remove um Pokémon do catálogo local.             | Público          |
+| `GET`    | `/trainers`                     | Lista treinadores.                               | Público          |
+| `POST`   | `/trainers`                     | Cadastra um treinador.                           | Público          |
+| `POST`   | `/trainers/:trainerId/captures` | Registra uma captura para um treinador.          | Público          |
+| `GET`    | `/trainers/:trainerId/team`     | Consulta a equipe de um treinador.               | Público          |
+| `POST`   | `/me/team/catch`                | Captura um Pokémon para o usuário autenticado.   | Autenticado      |
+| `DELETE` | `/me/team/:captureId`           | Libera uma captura do usuário autenticado.       | Autenticado      |
+| `PATCH`  | `/trainers/:id/role`            | Altera a função de um treinador.                 | Líder de ginásio |
 
 Nas rotas autenticadas, envie o token de acesso no cabeçalho:
 
@@ -155,6 +155,6 @@ Ainda não há uma licença definida para este projeto.
 
 ## API em produção
 
-A API está disponível em [https://pokemonapi-tees-production.up.railway.app](https://pokemonapi-tees-production.up.railway.app). A documentação interativa do Swagger está em [https://pokemonapi-tees-production.up.railway.app/api/v1/docs](https://pokemonapi-tees-production.up.railway.app/api/v1/docs).
+A API está disponível em [https://pokemonapi-tees-production.up.railway.app](https://pokemonapi-tees-production.up.railway.app).
 
 Deploy realizado na Railway.

@@ -1,4 +1,4 @@
-# Stage 1: Instala todas as dependências (incluindo devDependencies para gerar o Prisma Client)
+# Stage 1: Instala todas as dependências
 FROM oven/bun:1-alpine AS deps
 WORKDIR /app
 
